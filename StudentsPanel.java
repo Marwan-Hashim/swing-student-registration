@@ -122,7 +122,10 @@ public class StudentsPanel extends JFrame {
         // ================== Delete ==================
         deleteButton.addActionListener(e -> {
             int row = studentTable.getSelectedRow();
-            if (row == -1) return;
+            if (row == -1) {
+                JOptionPane.showMessageDialog(this, "Please choose a Record to Delete.");
+                return;
+            }
 
             if (JOptionPane.showConfirmDialog(this, "Delete?", "Confirm", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 model.removeRow(row);
